@@ -10,6 +10,9 @@ public final class FruchtMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ModItems.initialize();
+        ModBlocks.initialize();
+        BerryHarvesting.initialize();
         LOGGER.info("FruchtMod wurde geladen.");
     }
 }
