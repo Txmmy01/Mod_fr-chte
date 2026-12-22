@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 1,
+    "id": "fruchtmod",
+    "version": "${version}",
+    "name": "FruchtMod",
+    "description": "Erdbeer-, Himbeer- und Blaubeersträucher für Minecraft.",
+    "authors": [
+        "Txmmy01"
+    ],
+    "license": "All-Rights-Reserved",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "de.txmmy.fruchtmod.FruchtMod"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "minecraft": "~26.4.1",
+        "java": ">=25",
+        "fabric-api": "*"
+    }
+}
