@@ -35,12 +35,8 @@ public final class BerryHarvesting {
 
         BlockPos pos = hit.getBlockPos();
         BlockState state = level.getBlockState(pos);
-        if (state.getValue(BlockStateProperties.AGE_3) != 3) {
-            return InteractionResult.PASS;
-        }
-
         Item berry = getBerry(state.getBlock());
-        if (berry == null) {
+        if (berry == null || state.getValue(BlockStateProperties.AGE_3) != 3) {
             return InteractionResult.PASS;
         }
 
