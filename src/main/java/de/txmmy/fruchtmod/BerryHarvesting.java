@@ -9,8 +9,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.BlockHitResult;
@@ -43,7 +43,7 @@ public final class BerryHarvesting {
         if (!level.isClientSide()) {
             ItemStack harvest = new ItemStack(berry, 1 + level.getRandom().nextInt(2));
             if (!player.getInventory().add(harvest)) {
-                player.drop(harvest, false);
+                level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), harvest));
             }
             level.setBlock(pos, state.setValue(BlockStateProperties.AGE_3, 1), 3);
             level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 1.0F);
